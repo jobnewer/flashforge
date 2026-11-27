@@ -63,7 +63,7 @@ flashforge/
 │   ├── assets/images/           # 首页视觉候选图（DESIGN.md 选型依据）
 │   ├── DESIGN.md                # 设计规范（配色/排版/组件/动效）
 │   └── .wiki.md                 # 前端模块与文件清单
-├── start-atoms.sh               # Linux 后台一键启动/停止脚本（见下文）
+├── start-flashforge.sh          # Linux 后台一键启动/停止脚本（见下文）
 └── README.md
 ```
 
@@ -112,14 +112,14 @@ npm run dev                 # http://localhost:3000
 
 ### 一键脚本（Linux / WSL）
 
-仓库根目录的 `start-atoms.sh` 负责按 `agent-core → backend → frontend` 顺序后台启动，并带健康检查、端口占用检测、PID 与进程组管理：
+仓库根目录的 `start-flashforge.sh` 负责按 `agent-core → backend → frontend` 顺序后台启动，并带健康检查、端口占用检测、PID 与进程组管理：
 
 ```bash
-./start-atoms.sh            # 后台启动全部服务
-./start-atoms.sh status     # 查看状态与健康检查
-./start-atoms.sh logs backend -f   # 跟踪日志
-./start-atoms.sh stop       # 停止全部服务
-./start-atoms.sh systemd    # 生成 systemd unit（崩溃自愈 + 开机自启）
+./start-flashforge.sh            # 后台启动全部服务
+./start-flashforge.sh status     # 查看状态与健康检查
+./start-flashforge.sh logs backend -f   # 跟踪日志
+./start-flashforge.sh stop       # 停止全部服务
+./start-flashforge.sh systemd    # 生成 systemd unit（崩溃自愈 + 开机自启）
 ```
 
 使用前确保三处依赖已安装：`agent-core` 与 `frontend` 的 `node_modules`、`backend` 的 `.venv`。

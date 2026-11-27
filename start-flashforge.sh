@@ -1,21 +1,21 @@
 #!/usr/bin/env bash
 # =============================================================================
-# Atoms Demo Linux 启动脚本（后台常驻）
+# FlashForge Linux 启动脚本（后台常驻）
 #
-# 与 start-atoms.ps1 行为对齐，差异在于：
+# 特点：
 #   - 服务全部以 nohup 方式脱离终端后台运行，SSH 断开不受影响
 #   - 日志统一落盘到 .tmp/logs/{agent,backend,frontend}.log
 #   - 进程以独立进程组启动，停止时整组回收（npm/uvicorn/vite 的子进程不漏）
 #
 # 用法：
-#   ./start-atoms.sh                     启动全部服务（后台常驻）
-#   ./start-atoms.sh start --reload      启动，后端开启热重载（开发用）
-#   ./start-atoms.sh stop                停止全部服务
-#   ./start-atoms.sh restart             重启
-#   ./start-atoms.sh status              查看运行状态与健康检查
-#   ./start-atoms.sh logs backend -f     跟踪某个服务日志（agent|backend|frontend|all）
-#   ./start-atoms.sh run backend         前台运行单个服务（调试 / 交给 systemd）
-#   ./start-atoms.sh systemd             生成 systemd unit（崩溃自愈 + 开机自启）
+#   ./start-flashforge.sh                     启动全部服务（后台常驻）
+#   ./start-flashforge.sh start --reload      启动，后端开启热重载（开发用）
+#   ./start-flashforge.sh stop                停止全部服务
+#   ./start-flashforge.sh restart             重启
+#   ./start-flashforge.sh status              查看运行状态与健康检查
+#   ./start-flashforge.sh logs backend -f     跟踪某个服务日志（agent|backend|frontend|all）
+#   ./start-flashforge.sh run backend         前台运行单个服务（调试 / 交给 systemd）
+#   ./start-flashforge.sh systemd             生成 systemd unit（崩溃自愈 + 开机自启）
 #
 # 端口优先级：命令行参数 > .env > 内置默认
 #   --agent-port    默认读 agent-core/.env 的 AGENT_CORE_PORT，回退 4310
@@ -25,7 +25,7 @@
 # 说明：
 #   - 已在运行且健康检查通过的服务自动跳过，不重复启动
 #   - 端口被未知进程占用时报错退出，不误杀
-#   - PID 记录在 .tmp/atoms-pids.linux，停止时按 PID + 端口归属双重复核
+#   - PID 记录在 .tmp/flashforge-pids.linux，停止时按 PID + 端口归属双重复核
 # =============================================================================
 
 set -uo pipefail
@@ -52,7 +52,7 @@ BACKEND_PY="$BACKEND_DIR/.venv/bin/python"
 
 TMP_DIR="$ROOT/.tmp"
 LOG_DIR="$TMP_DIR/logs"
-PID_FILE="$TMP_DIR/atoms-pids.linux"
+PID_FILE="$TMP_DIR/flashforge-pids.linux"
 
 # ---------------------------------------------------------------- 输出
 
@@ -476,7 +476,7 @@ cmd_start() {
       printf '%s %s %s - %s\n' "$name" "$port" "$(echo "$pids" | awk '{print $1}')" "$(date +%s)" >> "$PID_FILE"
     else
       err "端口 $port 已被进程 $pids 占用，且健康检查未通过"
-      dim "       处理方式：结束该进程，或先执行 ./start-atoms.sh stop，或换端口 --${name}-port"
+      dim "       处理方式：结束该进程，或先执行 ./start-flashforge.sh stop，或换端口 --${name}-port"
       exit 1
     fi
   done
@@ -511,9 +511,9 @@ cmd_start() {
   echo "  后端 API   : http://localhost:$BACKEND_PORT  (文档 /docs)"
   echo "  Agent Core : http://127.0.0.1:$AGENT_PORT   (健康检查 /health)"
   echo ""
-  dim "  查看日志: ./start-atoms.sh logs backend -f"
-  dim "  停止服务: ./start-atoms.sh stop"
-  dim "  进程守护: ./start-atoms.sh systemd（生成 systemd unit，崩溃自动重启）"
+  dim "  查看日志: ./start-flashforge.sh logs backend -f"
+  dim "  停止服务: ./start-flashforge.sh stop"
+  dim "  进程守护: ./start-flashforge.sh systemd（生成 systemd unit，崩溃自动重启）"
   echo ""
 }
 
@@ -664,10 +664,10 @@ cmd_systemd() {
   local name desc unit_file
   for name in "${units[@]}"; do
     desc="$(svc_title "$name")"
-    unit_file="$out/atoms-$name.service"
+    unit_file="$out/flashforge-$name.service"
     cat > "$unit_file" <<EOF
 [Unit]
-Description=Atoms Demo $desc
+Description=FlashForge $desc
 After=network-online.target
 Wants=network-online.target
 
@@ -676,12 +676,12 @@ Type=simple
 User=$run_user
 WorkingDirectory=$ROOT
 Environment=PATH=$node_dir:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-ExecStart=/bin/bash "$ROOT/start-atoms.sh" run $name --agent-port $AGENT_PORT --backend-port $BACKEND_PORT --frontend-port $FRONTEND_PORT
+ExecStart=/bin/bash "$ROOT/start-flashforge.sh" run $name --agent-port $AGENT_PORT --backend-port $BACKEND_PORT --frontend-port $FRONTEND_PORT
 Restart=always
 RestartSec=3
 TimeoutStopSec=20
 KillMode=control-group
-SyslogIdentifier=atoms-$name
+SyslogIdentifier=flashforge-$name
 
 [Install]
 WantedBy=$wanted
@@ -691,23 +691,23 @@ EOF
 
   echo ""
   dim "  以上 unit 使用前台 run 模式，由 systemd 负责崩溃重启与开机自启。"
-  dim "  日志查看: journalctl -u atoms-backend -f"
+  dim "  日志查看: journalctl -u flashforge-backend -f"
   echo ""
   if [ "$SYSTEMD_MODE" = "user" ]; then
     echo "安装（用户级，无需 root）："
     echo "  mkdir -p ~/.config/systemd/user"
-    echo "  cp $out/atoms-*.service ~/.config/systemd/user/"
+    echo "  cp $out/flashforge-*.service ~/.config/systemd/user/"
     echo "  systemctl --user daemon-reload"
-    echo "  systemctl --user enable --now atoms-agent atoms-backend atoms-frontend"
+    echo "  systemctl --user enable --now flashforge-agent flashforge-backend flashforge-frontend"
     echo "  loginctl enable-linger $run_user   # 允许未登录时保持运行"
   else
     echo "安装（系统级）："
-    echo "  sudo cp $out/atoms-*.service /etc/systemd/system/"
+    echo "  sudo cp $out/flashforge-*.service /etc/systemd/system/"
     echo "  sudo systemctl daemon-reload"
-    echo "  sudo systemctl enable --now atoms-agent atoms-backend atoms-frontend"
+    echo "  sudo systemctl enable --now flashforge-agent flashforge-backend flashforge-frontend"
   fi
   echo ""
-  dim "  注意：systemd 与 ./start-atoms.sh start 二选一，不要同时使用，否则会抢端口。"
+  dim "  注意：systemd 与 ./start-flashforge.sh start 二选一，不要同时使用，否则会抢端口。"
   echo ""
 }
 
@@ -716,16 +716,16 @@ EOF
 usage() {
   cat <<'EOF'
 
-Atoms Demo Linux 启动脚本（后台常驻）
+FlashForge Linux 启动脚本（后台常驻）
 
 用法:
-  ./start-atoms.sh [start] [选项]        启动全部服务（后台）
-  ./start-atoms.sh stop                  停止全部服务
-  ./start-atoms.sh restart [选项]        重启
-  ./start-atoms.sh status                查看状态与健康
-  ./start-atoms.sh logs [服务] [-f]      查看日志（agent|backend|frontend|all）
-  ./start-atoms.sh run <服务>            前台运行（调试 / systemd）
-  ./start-atoms.sh systemd [user]        生成 systemd unit
+  ./start-flashforge.sh [start] [选项]        启动全部服务（后台）
+  ./start-flashforge.sh stop                  停止全部服务
+  ./start-flashforge.sh restart [选项]        重启
+  ./start-flashforge.sh status                查看状态与健康
+  ./start-flashforge.sh logs [服务] [-f]      查看日志（agent|backend|frontend|all）
+  ./start-flashforge.sh run <服务>            前台运行（调试 / systemd）
+  ./start-flashforge.sh systemd [user]        生成 systemd unit
 
 选项:
   --reload                后端开启 uvicorn 热重载（默认关闭，适合常驻）
