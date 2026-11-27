@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>井字棋对战</title>
+<link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div><p class="eyebrow">LOCAL DUEL</p><h1>井字棋对战</h1></div>
+    <div class="score"><span>X <b id="scoreX">0</b></span><span>O <b id="scoreO">0</b></span></div>
+  </header>
+
+  <p class="status" id="status">X 落子</p>
+  <div class="board" id="board"></div>
+  <div class="actions">
+    <button id="restart">重新开始</button>
+    <button id="resetScore">清空比分</button>
+  </div>
+  <p class="history" id="history"></p>
+</div>
+<script src="./app.js"></script>
+</body>
+</html>

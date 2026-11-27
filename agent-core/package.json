@@ -1,0 +1,30 @@
+{
+  "name": "agent-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "闪搭 FlashForge Agent Core — 一天 MVP：8 工具 ReAct 循环 + SSE 事件流",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "tsx src/main.ts",
+    "serve": "tsx src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "smoke": "tsx scripts/smoke.ts",
+    "verify-sse": "tsx scripts/verify-sse.ts"
+  },
+  "dependencies": {
+    "@ai-sdk/openai": "^3.0.36",
+    "ai": "^6.0.202",
+    "dotenv": "^17.2.0",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "@vitest/coverage-v8": "^4.1.12",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vitest": "^4.1.12"
+  }
+}

@@ -1,0 +1,18 @@
+:root { --accent: #B9A2FF; --bg: #0e0c16; --panel: #171324; --line: rgba(255,255,255,.1); --text: #f2eefe; --muted: #9d94b5; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, "PingFang SC", sans-serif; }
+.app { max-width: 420px; margin: 0 auto; padding: 40px 20px; text-align: center; }
+.topbar { display: flex; align-items: flex-end; justify-content: space-between; text-align: left; }
+.eyebrow { margin: 0; font: 9px ui-monospace, monospace; letter-spacing: .2em; color: var(--muted); }
+h1 { margin: 6px 0 0; font-size: 18px; }
+.score { display: flex; gap: 10px; font: 11px ui-monospace, monospace; color: var(--muted); }
+.score b { color: var(--accent); font-size: 14px; }
+.status { margin: 28px 0 14px; font-size: 13px; color: var(--muted); }
+.board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.cell { aspect-ratio: 1; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--text); font: 600 40px/1 ui-monospace, monospace; cursor: pointer; }
+.cell.x { color: var(--accent); }
+.cell.o { color: #8ecbff; }
+.cell.win { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--panel)); }
+.actions { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
+.actions button { border: 1px solid var(--line); background: transparent; color: var(--muted); border-radius: 8px; padding: 8px 14px; font-size: 12px; cursor: pointer; }
+.history { margin-top: 18px; min-height: 18px; font: 11px ui-monospace, monospace; color: var(--muted); }

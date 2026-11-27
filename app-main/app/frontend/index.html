@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link data-mgx-overview="icon" rel="icon" media="(prefers-color-scheme: light)" href="https://public-frontend-1300249583.cos.ap-nanjing.myqcloud.com/commonfile/defautl_logo_light.png" />
+    <link data-mgx-overview="dark-icon" rel="icon" media="(prefers-color-scheme: dark)" href="https://public-frontend-1300249583.cos.ap-nanjing.myqcloud.com/commonfile/defautl_logo_dark.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-mgx-overview="title">闪搭 FlashForge</title>
+    <meta data-mgx-overview="description" name="description" content="用自然语言描述想法,AI 智能体团队自动完成需求分析、设计、编码与预览,快速生成可用的网页应用。" />
+    <meta name="author" content="闪搭" />
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        try {
+          var t = localStorage.getItem('atomforge.theme') || 'light';
+          if (t === 'system') {
+            t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          }
+          if (t !== 'light' && t !== 'dark') t = 'light';
+          root.classList.add(t);
+          root.style.colorScheme = t;
+        } catch (e) {
+          root.classList.add('light');
+        }
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <meta data-mgx-overview="og:title" property="og:title" content="闪搭 FlashForge" />
+    <meta data-mgx-overview="og:description" property="og:description" content="用自然语言描述想法,AI 智能体团队自动完成需求分析、设计、编码与预览,快速生成可用的网页应用。" />
+    <meta data-mgx-overview="og:image" property="og:image" content="https://public-frontend-1300249583.cos.ap-nanjing.myqcloud.com/commonfile/defautl_logo_light.png" />
+    <meta property="og:type" content="website" />
+
+    <meta data-mgx-overview="twitter:title" name="twitter:title" content="闪搭 FlashForge" />
+    <meta data-mgx-overview="twitter:description" name="twitter:description" content="用自然语言描述想法,AI 智能体团队自动完成需求分析、设计、编码与预览,快速生成可用的网页应用。" />
+    <meta data-mgx-overview="twitter:image" name="twitter:image" content="https://public-frontend-1300249583.cos.ap-nanjing.myqcloud.com/commonfile/defautl_logo_light.png" />
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

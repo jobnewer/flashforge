@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>每日习惯追踪</title>
+<link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+<div class="app">
+  <header>
+    <p class="eyebrow">DAILY ROUTINE</p>
+    <h1>每日习惯追踪</h1>
+    <p class="sub" id="subtitle">今日完成 0%</p>
+  </header>
+
+  <div class="progress"><i id="progressBar"></i></div>
+
+  <form id="addForm" class="add-form">
+    <input id="draft" type="text" placeholder="新增习惯…" aria-label="新增习惯" />
+    <button type="submit">添加</button>
+  </form>
+
+  <ul id="habits"></ul>
+</div>
+<script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "title": "accounts",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "integer"
+    },
+    "username": {
+      "type": "string",
+      "unique": true
+    },
+    "password_hash": {
+      "type": "string",
+      "format": "text"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "read_only": true
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "read_only": true
+    }
+  },
+  "required": [
+    "id",
+    "username",
+    "password_hash"
+  ],
+  "create_only": false
+}

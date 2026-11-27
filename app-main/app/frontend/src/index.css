@@ -1,0 +1,390 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Default (dark) workshop theme */
+  :root,
+  .dark {
+    --background: 240 8% 5%;
+    --foreground: 60 5% 96%;
+
+    --card: 240 8% 8%;
+    --card-foreground: 60 5% 96%;
+
+    --popover: 240 9% 7%;
+    --popover-foreground: 60 5% 96%;
+
+    --primary: 42 87% 55%;
+    --primary-foreground: 40 100% 8%;
+    --primary-hover: 43 100% 64%;
+
+    --secondary: 240 7% 12%;
+    --secondary-foreground: 60 5% 96%;
+
+    --muted: 240 7% 11%;
+    --muted-foreground: 240 5% 62%;
+
+    --accent: 240 7% 14%;
+    --accent-foreground: 60 5% 96%;
+
+    --destructive: 0 72% 58%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 6% 15%;
+    --input: 240 6% 17%;
+    --ring: 42 87% 55%;
+
+    --surface: 240 10% 8%;
+    --surface-2: 240 9% 9.5%;
+    --rail: 240 9% 6%;
+    --canvas: 240 9% 4%;
+    --canvas-deep: 240 11% 3%;
+    --border-strong: 240 8% 20%;
+    --chrome-dot: 240 8% 25%;
+
+    --shadow-overlay: 0 18px 48px rgba(0, 0, 0, 0.55);
+    --shadow-hero: 0 30px 80px -40px rgba(0, 0, 0, 0.9);
+    --dot-grid: rgba(255, 255, 255, 0.07);
+    --scrollbar: #2a2a31;
+    --scrollbar-hover: #3c3c46;
+
+    --radius: 0.875rem;
+
+    --sidebar-background: 240 8% 6%;
+    --sidebar-foreground: 60 5% 90%;
+    --sidebar-primary: 42 87% 55%;
+    --sidebar-primary-foreground: 40 100% 8%;
+    --sidebar-accent: 240 7% 12%;
+    --sidebar-accent-foreground: 60 5% 96%;
+    --sidebar-border: 240 6% 14%;
+    --sidebar-ring: 42 87% 55%;
+  }
+
+  /* White-based light theme */
+  .light {
+    --background: 60 9% 98%;
+    --foreground: 240 10% 8%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 8%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 8%;
+
+    --primary: 34 85% 36%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 34 85% 31%;
+
+    --secondary: 40 8% 95%;
+    --secondary-foreground: 240 10% 10%;
+
+    --muted: 40 8% 95%;
+    --muted-foreground: 240 4% 40%;
+
+    --accent: 40 7% 92%;
+    --accent-foreground: 240 10% 10%;
+
+    --destructive: 0 72% 48%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 40 6% 89%;
+    --input: 40 6% 86%;
+    --ring: 34 85% 40%;
+
+    --surface: 0 0% 100%;
+    --surface-2: 40 9% 97%;
+    --rail: 40 10% 96%;
+    --canvas: 40 7% 94%;
+    --canvas-deep: 40 6% 91%;
+    --border-strong: 40 5% 80%;
+    --chrome-dot: 40 5% 80%;
+
+    --shadow-overlay: 0 18px 48px rgba(24, 24, 27, 0.16);
+    --shadow-hero: 0 30px 80px -40px rgba(24, 24, 27, 0.35);
+    --dot-grid: rgba(24, 24, 27, 0.08);
+    --scrollbar: #d4d4cf;
+    --scrollbar-hover: #b9b9b3;
+
+    --sidebar-background: 40 10% 96%;
+    --sidebar-foreground: 240 6% 20%;
+    --sidebar-primary: 34 85% 36%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 40 7% 92%;
+    --sidebar-accent-foreground: 240 10% 10%;
+    --sidebar-border: 40 6% 89%;
+    --sidebar-ring: 34 85% 40%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.3);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar) transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar);
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background-clip: content-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-hover);
+    background-clip: content-box;
+  }
+
+  :focus-visible {
+    outline: none;
+  }
+}
+
+@layer components {
+  /* 对话区的助手输出排版：窄列 + 小字号，元素级样式集中在这里 */
+  .agent-markdown {
+    font-size: 12.5px;
+    line-height: 1.72;
+    color: hsl(var(--foreground) / 0.88);
+    /* 断行交给 break-word：anywhere 会把正常英文单词拆碎，只有链接需要任意断行 */
+    overflow-wrap: break-word;
+  }
+
+  .agent-markdown > * + * {
+    margin-top: 0.5rem;
+  }
+
+  .agent-markdown h1,
+  .agent-markdown h2,
+  .agent-markdown h3,
+  .agent-markdown h4 {
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: hsl(var(--foreground));
+  }
+
+  .agent-markdown h1,
+  .agent-markdown h2 {
+    margin-top: 0.9rem;
+  }
+
+  .agent-markdown strong {
+    font-weight: 600;
+    color: hsl(var(--foreground));
+  }
+
+  .agent-markdown code {
+    border-radius: 4px;
+    background: hsl(var(--secondary));
+    padding: 0.1em 0.35em;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-size: 0.92em;
+    color: hsl(var(--foreground) / 0.9);
+  }
+
+  /* 兜底：万一 pre override 未生效，也要有边框与横向滚动（不含代码块组件自身的 pre） */
+  .agent-markdown pre:not(.agent-code-body) {
+    overflow-x: auto;
+    border: 1px solid hsl(var(--border));
+    border-radius: 8px;
+    background: hsl(var(--secondary));
+    padding: 0.55rem 0.7rem;
+    font-size: 11px;
+    line-height: 1.65;
+  }
+
+  .agent-markdown pre code {
+    display: block;
+    border-radius: 0;
+    background: transparent;
+    padding: 0;
+    font-size: inherit;
+    color: inherit;
+  }
+
+  /* 代码块组件：语言标签 + 复制 + 超长折叠（DOM 结构见 AgentMarkdown 的 CodeBlock） */
+  .agent-markdown .agent-code {
+    overflow: hidden;
+    border: 1px solid hsl(var(--border));
+    border-radius: 8px;
+    background: hsl(var(--secondary));
+  }
+
+  .agent-markdown .agent-code-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-bottom: 1px solid hsl(var(--border));
+    padding: 0.2rem 0.45rem 0.2rem 0.6rem;
+  }
+
+  .agent-markdown .agent-code-lang {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: hsl(var(--muted-foreground) / 0.7);
+  }
+
+  .agent-markdown .agent-code-status {
+    flex-shrink: 0;
+    font-size: 9.5px;
+    color: hsl(var(--primary) / 0.85);
+  }
+
+  .agent-markdown .agent-code-copy {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.2rem;
+    border-radius: 4px;
+    padding: 0.1rem 0.3rem;
+    font-size: 9.5px;
+    color: hsl(var(--muted-foreground) / 0.7);
+    transition: background-color 0.15s, color 0.15s;
+  }
+
+  .agent-markdown .agent-code-copy:hover {
+    background: hsl(var(--border) / 0.55);
+    color: hsl(var(--foreground));
+  }
+
+  .agent-markdown .agent-code-body {
+    max-height: 320px;
+    overflow: auto;
+    padding: 0.55rem 0.7rem;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-size: 11px;
+    line-height: 1.65;
+    white-space: pre;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+
+  /* 折叠态：底部渐隐提示还有内容，点击「展开全部」再完整展示 */
+  .agent-markdown .agent-code-body.is-collapsed {
+    max-height: 240px;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+  }
+
+  .agent-markdown .agent-code-more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    width: 100%;
+    border-top: 1px solid hsl(var(--border));
+    padding: 0.3rem;
+    font-size: 10px;
+    color: hsl(var(--muted-foreground) / 0.75);
+    transition: background-color 0.15s, color 0.15s;
+  }
+
+  .agent-markdown .agent-code-more:hover {
+    background: hsl(var(--border) / 0.4);
+    color: hsl(var(--foreground));
+  }
+
+  .agent-markdown ul {
+    list-style: disc;
+    padding-left: 1.1rem;
+  }
+
+  .agent-markdown ol {
+    list-style: decimal;
+    padding-left: 1.2rem;
+  }
+
+  .agent-markdown li + li {
+    margin-top: 0.2rem;
+  }
+
+  .agent-markdown a {
+    color: hsl(var(--primary));
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    /* 长 URL 是唯一需要任意断行的场景，避免撑破气泡 */
+    word-break: break-all;
+  }
+
+  .agent-markdown blockquote {
+    border-left: 2px solid hsl(var(--border-strong));
+    padding-left: 0.7rem;
+    color: hsl(var(--muted-foreground));
+  }
+
+  /* 表格：窄列里按内容撑开，由外层容器横向滚动（不改页面宽度） */
+  .agent-markdown .agent-table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .agent-markdown table {
+    width: max-content;
+    min-width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+  }
+
+  .agent-markdown th,
+  .agent-markdown td {
+    border: 1px solid hsl(var(--border));
+    padding: 0.25rem 0.45rem;
+    text-align: left;
+  }
+
+  .agent-markdown hr {
+    border: 0;
+    border-top: 1px solid hsl(var(--border));
+    margin: 0.85rem 0;
+  }
+}
+
+@layer utilities {
+  .dot-grid {
+    background-image: radial-gradient(var(--dot-grid) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .label-xs {
+    @apply text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}

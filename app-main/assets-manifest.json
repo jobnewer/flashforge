@@ -1,0 +1,51 @@
+{
+  "chat_id": "a056453e01ef4dc7a13f861229572631",
+  "type": "project",
+  "assets": [
+    {
+      "type": "image",
+      "title": "homepage-candidate-1.png",
+      "file_path": "assets/images/homepage-candidate-1.png",
+      "export_path": "assets/images/homepage-candidate-1.png",
+      "source": "workspace",
+      "updated_at": "2026-11-25T07:39:23Z",
+      "size": 915723
+    },
+    {
+      "type": "image",
+      "title": "homepage-candidate-2.png",
+      "file_path": "assets/images/homepage-candidate-2.png",
+      "export_path": "assets/images/homepage-candidate-2.png",
+      "source": "workspace",
+      "updated_at": "2026-11-25T07:39:38Z",
+      "size": 1630791
+    },
+    {
+      "type": "image",
+      "title": "homepage-candidate-3.png",
+      "file_path": "assets/images/homepage-candidate-3.png",
+      "export_path": "assets/images/homepage-candidate-3.png",
+      "source": "workspace",
+      "updated_at": "2026-11-25T07:39:39Z",
+      "size": 726892
+    },
+    {
+      "type": "image",
+      "title": "homepage-candidate-4.png",
+      "file_path": "assets/images/homepage-candidate-4.png",
+      "export_path": "assets/images/homepage-candidate-4.png",
+      "source": "workspace",
+      "updated_at": "2026-11-25T07:39:39Z",
+      "size": 1256507
+    },
+    {
+      "type": "image",
+      "title": "homepage-candidate-5.png",
+      "file_path": "assets/images/homepage-candidate-5.png",
+      "export_path": "assets/images/homepage-candidate-5.png",
+      "source": "workspace",
+      "updated_at": "2026-11-25T07:39:40Z",
+      "size": 901557
+    }
+  ]
+}

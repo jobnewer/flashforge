@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>砾石咖啡 · 精品咖啡豆</title>
+<link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">砾石咖啡 <span>ROASTERY</span></div>
+    <button class="cart-btn" id="cartBtn">购物车 <b id="cartCount">0</b></button>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">SINGLE ORIGIN · FRESH ROASTED</p>
+    <h1>一杯好咖啡，从选对豆子开始</h1>
+    <p class="sub">当季精选产地，小批量烘焙，下单后 48 小时内发出。</p>
+  </section>
+
+  <section class="grid" id="products"></section>
+
+  <div class="cart" id="cart" hidden>
+    <div class="cart-head"><h2>购物车</h2><button id="closeCart">关闭</button></div>
+    <div id="cartLines"></div>
+    <div class="cart-foot">
+      <div><span>商品小计</span><span id="subtotal">¥0</span></div>
+      <div><span>运费</span><span id="shipping">¥0</span></div>
+      <div class="total"><span>合计</span><span id="total">¥0</span></div>
+      <button id="checkout">确认结算</button>
+    </div>
+  </div>
+</div>
+<script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>营收分析看板</title>
+<link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">REVENUE OVERVIEW</p>
+      <h1>营收分析看板</h1>
+    </div>
+    <div class="ranges" id="ranges"></div>
+  </header>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>营收趋势</h2>
+      <span class="muted" id="range-label"></span>
+    </div>
+    <div class="chart" id="chart"></div>
+  </section>
+
+  <div class="two-col">
+    <section class="panel">
+      <h2>流量来源</h2>
+      <div id="channels"></div>
+    </section>
+    <section class="panel">
+      <h2>最近活动</h2>
+      <ul id="activity"></ul>
+    </section>
+  </div>
+</div>
+<script src="./app.js"></script>
+</body>
+</html>

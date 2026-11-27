@@ -1,0 +1,31 @@
+:root { --accent: #F0B429; --bg: #0c0c0e; --panel: #151518; --line: rgba(255,255,255,.1); --text: #f5f4f1; --muted: #9c9a94; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, "PingFang SC", sans-serif; }
+.app { max-width: 1000px; margin: 0 auto; padding: 0 24px 72px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.brand { font: 600 16px ui-monospace, monospace; color: var(--accent); }
+nav { display: flex; gap: 22px; }
+nav a { color: var(--muted); font-size: 12px; text-decoration: none; }
+.hero { padding: 76px 0 60px; text-align: center; }
+.eyebrow { font: 10px ui-monospace, monospace; letter-spacing: .24em; color: var(--accent); }
+h1 { margin: 18px 0; font-size: clamp(28px, 5vw, 44px); line-height: 1.2; letter-spacing: -.03em; }
+.sub { color: var(--muted); font-size: 14px; margin: 0 auto 28px; max-width: 480px; }
+.subscribe { display: flex; gap: 8px; max-width: 420px; margin: 0 auto; }
+.subscribe input { flex: 1; background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: 11px 13px; color: var(--text); font-size: 13px; }
+.subscribe button { background: var(--accent); color: #1c1400; border: 0; border-radius: 9px; padding: 0 18px; font-weight: 600; font-size: 13px; cursor: pointer; }
+.form-msg { min-height: 18px; margin: 10px 0 0; font-size: 12px; }
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.feature { border: 1px solid var(--line); border-radius: 14px; padding: 20px; background: var(--panel); }
+.feature span { font: 11px ui-monospace, monospace; color: var(--accent); }
+.feature h3 { margin: 12px 0 8px; font-size: 14px; }
+.feature p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+.pricing { margin-top: 64px; }
+.pricing h2 { text-align: center; font-size: 20px; margin-bottom: 22px; }
+.plans { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 640px; margin: 0 auto; }
+.plan { border: 1px solid var(--line); border-radius: 14px; padding: 22px; background: var(--panel); }
+.plan.featured { border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
+.plan h3 { margin: 0 0 12px; font-size: 13px; }
+.price { font: 600 26px ui-monospace, monospace; margin: 0 0 14px; }
+.price small { font-size: 11px; color: var(--muted); }
+.plan ul { list-style: none; margin: 0; padding: 0; color: var(--muted); font-size: 12px; line-height: 2; }
+@media (max-width: 700px) { .features, .plans { grid-template-columns: 1fr; } }

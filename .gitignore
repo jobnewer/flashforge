@@ -1,0 +1,50 @@
+# ============================================================
+# FlashForge 仓库根 .gitignore
+# 原则：只提交源码、配置模板、迁移脚本；本地数据与构建产物一律忽略
+# 各子项目（如 agent-core）另有自己的 .gitignore，按就近原则叠加生效
+# ============================================================
+
+# ---- 环境变量与密钥（只保留模板）----
+.env
+.env.*
+!.env.example
+!*.env.example
+
+# ---- 数据库：运行时本地数据，绝不入库 ----
+# 表结构由 alembic 迁移保证（app-main/app/backend/alembic/versions）
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ---- Node / 前端构建产物 ----
+node_modules/
+dist/
+coverage/
+*.local
+
+# ---- 日志与临时目录 ----
+logs/
+*.log
+.tmp/
+.tmp-*/
+
+# ---- 编辑器与系统文件 ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

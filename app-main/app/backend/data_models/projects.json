@@ -1,0 +1,68 @@
+{
+  "title": "projects",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "integer"
+    },
+    "name": {
+      "type": "string"
+    },
+    "prompt": {
+      "type": "string",
+      "format": "text"
+    },
+    "kind": {
+      "type": "string"
+    },
+    "accent": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "files_json": {
+      "type": "string",
+      "format": "text"
+    },
+    "messages_json": {
+      "type": "string",
+      "format": "text"
+    },
+    "steps_json": {
+      "type": "string",
+      "format": "text"
+    },
+    "tokens": {
+      "type": "integer"
+    },
+    "user_id": {
+      "type": "string",
+      "description": "System-managed owner user ID"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "read_only": true
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "read_only": true
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "prompt",
+    "kind",
+    "accent",
+    "model",
+    "files_json",
+    "messages_json",
+    "steps_json",
+    "tokens",
+    "user_id"
+  ],
+  "create_only": true
+}
