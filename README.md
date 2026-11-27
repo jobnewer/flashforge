@@ -154,7 +154,7 @@ npm run typecheck
 npm run lint
 ```
 
-## 界面设计
+## 界面设计(参考)
 
 设计方向为「夜间工作坊」：近黑画布 + 单一琥珀色信号，把「描述 → 构建」的输入框作为页面唯一焦点。完整规范（颜色 token、字体、间距、组件状态、动效与无障碍要求）见 [`app-main/DESIGN.md`](app-main/DESIGN.md)。
 
