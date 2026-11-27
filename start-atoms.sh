@@ -36,7 +36,14 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT" || exit 1
 
 AGENT_DIR="$ROOT/agent-core"
-APP_DIR="$ROOT/atoms-demo-main/app"
+# 应用目录：兼容 app-main 与旧目录名 atoms-demo-main
+if [ -d "$ROOT/app-main/app" ]; then
+  APP_DIR="$ROOT/app-main/app"
+elif [ -d "$ROOT/atoms-demo-main/app" ]; then
+  APP_DIR="$ROOT/atoms-demo-main/app"
+else
+  APP_DIR="$ROOT/app-main/app"
+fi
 BACKEND_DIR="$APP_DIR/backend"
 FRONTEND_DIR="$APP_DIR/frontend"
 AGENT_ENV="$AGENT_DIR/.env"
@@ -351,12 +358,12 @@ check_deps() {
     missing=1
   fi
   if [ ! -x "$FRONTEND_DIR/node_modules/.bin/vite" ]; then
-    err "frontend 依赖缺失，请执行: cd atoms-demo-main/app/frontend && npm install"
+    err "frontend 依赖缺失，请执行: cd ${FRONTEND_DIR#"$ROOT"/} && npm install"
     missing=1
   fi
   if [ ! -x "$BACKEND_PY" ]; then
     err "backend 虚拟环境缺失: $BACKEND_DIR/.venv"
-    dim "       创建方式: cd atoms-demo-main/app/backend && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt"
+    dim "       创建方式: cd ${BACKEND_DIR#"$ROOT"/} && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt"
     missing=1
   fi
   return "$missing"
